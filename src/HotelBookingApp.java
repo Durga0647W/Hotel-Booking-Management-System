@@ -1,38 +1,26 @@
 import rooms.*;
 import inventory.RoomInventory;
-
-/**
- * Hotel Booking Management System
- *
- * Demonstrates centralized room inventory using HashMap.
- */
+import service.SearchService;
+import java.util.ArrayList;
+import java.util.List;
 
 public class HotelBookingApp {
-
     public static void main(String[] args) {
-
         System.out.println("===== Hotel Booking System v1.0 =====");
-
-        // Create room objects (domain model)
+        // Create room objects
         Room single = new SingleRoom();
         Room doubleRoom = new DoubleRoom();
         Room suite = new SuiteRoom();
-
-        // Initialize inventory system
+        // Store rooms in a list
+        List<Room> rooms = new ArrayList<>();
+        rooms.add(new SingleRoom());
+        rooms.add(new DoubleRoom());
+        rooms.add(new SuiteRoom());
+        // Initialize inventory
         RoomInventory inventory = new RoomInventory();
-
-        System.out.println("\n--- Room Details ---");
-
-        single.displayRoomDetails();
-        System.out.println("Available: " + inventory.getAvailability("Single Room"));
-
-        doubleRoom.displayRoomDetails();
-        System.out.println("Available: " + inventory.getAvailability("Double Room"));
-
-        suite.displayRoomDetails();
-        System.out.println("Available: " + inventory.getAvailability("Suite Room"));
-
-        // Display centralized inventory
-        inventory.displayInventory();
+        // Initialize search service
+        SearchService searchService = new SearchService(inventory);
+        // Guest searches for available rooms
+        searchService.searchAvailableRooms(rooms);
     }
 }
