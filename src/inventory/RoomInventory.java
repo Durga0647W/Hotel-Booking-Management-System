@@ -15,7 +15,6 @@ public class RoomInventory {
     public RoomInventory() {
 
         availability = new HashMap<>();
-
         availability.put("Single Room", 5);
         availability.put("Double Room", 3);
         availability.put("Suite Room", 2);

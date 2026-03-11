@@ -17,4 +17,7 @@ public abstract class Room {
         System.out.println("Beds: " + beds);
         System.out.println("Price per night: $" + price);
     }
+    public String getRoomType() {
+        return roomType;
+    }
 }
