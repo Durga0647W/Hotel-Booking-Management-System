@@ -33,4 +33,7 @@ public class BookingRequestQueue {
             r.displayReservation();
         }
     }
+    public Queue<Reservation> getQueue() {
+        return requestQueue;
+    }
 }
