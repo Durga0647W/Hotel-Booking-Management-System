@@ -1,9 +1,9 @@
 import rooms.*;
-import rooms.*;
 import inventory.*;
 import service.*;
 import model.*;
 import addon.*;
+import history.*;
 
 import java.util.*;
 
@@ -38,35 +38,29 @@ public class HotelBookingApp {
 
         Queue<Reservation> queue = bookingQueue.getQueue();
 
-        // UC-6
-        BookingService bookingService = new BookingService(inventory);
+        // UC-6 + UC-8 (history integration)
+        BookingHistory history = new BookingHistory();
+        BookingService bookingService = new BookingService(inventory, history);
         bookingService.processBookingQueue(queue);
 
-        // UC-7 (Add-On Services)
-
+        // UC-7 (Add-ons)
         System.out.println("\n===== Add-On Services =====");
 
         AddOnServiceManager serviceManager = new AddOnServiceManager();
 
-        // ⚠️ Example reservation IDs (since UC-6 currently prints IDs but doesn't return them)
-        String reservation1 = "SI101";
-        String reservation2 = "DO202";
+        String res1 = "SI101";
 
-        AddOnService breakfast = new AddOnService("Breakfast", 15);
-        AddOnService wifi = new AddOnService("WiFi", 10);
-        AddOnService pickup = new AddOnService("Airport Pickup", 25);
+        serviceManager.addService(res1, new AddOnService("Breakfast", 15));
+        serviceManager.addService(res1, new AddOnService("WiFi", 10));
 
-        // Add services to reservations
-        serviceManager.addService(reservation1, breakfast);
-        serviceManager.addService(reservation1, wifi);
+        serviceManager.displayServices(res1);
+        System.out.println("Total Cost: $" + serviceManager.calculateTotalCost(res1));
 
-        serviceManager.addService(reservation2, pickup);
+        // UC-8 Display History
+        history.displayHistory();
 
-        // Display services
-        serviceManager.displayServices(reservation1);
-        System.out.println("Total Cost: $" + serviceManager.calculateTotalCost(reservation1));
-
-        serviceManager.displayServices(reservation2);
-        System.out.println("Total Cost: $" + serviceManager.calculateTotalCost(reservation2));
+        // UC-8 Reporting
+        BookingReportService reportService = new BookingReportService();
+        reportService.generateSummary(history.getBookings());
     }
 }

@@ -2,6 +2,7 @@ package service;
 
 import inventory.RoomInventory;
 import model.Reservation;
+import history.BookingHistory;
 
 import java.util.*;
 
@@ -9,8 +10,9 @@ import java.util.*;
  * Handles booking confirmation and room allocation.
  * Prevents double booking and keeps inventory consistent.
  */
-public class BookingService {
+public class  BookingService {
 
+    private BookingHistory history;
     private RoomInventory inventory;
 
     // Maps room type -> assigned room IDs
@@ -19,9 +21,10 @@ public class BookingService {
     // Tracks all used room IDs
     private Set<String> usedRoomIds;
 
-    public BookingService(RoomInventory inventory) {
+    public BookingService(RoomInventory inventory, BookingHistory history) {
         this.inventory = inventory;
         this.allocatedRooms = new HashMap<>();
+        this.history = history;
         this.usedRoomIds = new HashSet<>();
     }
 
@@ -40,7 +43,6 @@ public class BookingService {
                         + " (No " + roomType + " available)");
                 continue;
             }
-
             String roomId = generateRoomId(roomType);
 
             usedRoomIds.add(roomId);
@@ -54,6 +56,7 @@ public class BookingService {
             System.out.println("Booking confirmed for "
                     + request.getGuestName()
                     + " → Room ID: " + roomId);
+            history.addBooking(request);
         }
     }
 
